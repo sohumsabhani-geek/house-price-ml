@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>House Price Predictor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1f3c88, #4b6cb7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🏠 Price Predictor</h2>
+
+  <form action="/predict" method="post" onsubmit="loading()">
+    <input type="number" name="area" placeholder="Area (sq ft)" required>
+    <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+    <input type="number" name="bathrooms" placeholder="Bathrooms" required>
+    <button id="btn">Predict Price</button>
+  </form>
+
+  {% if prediction_text %}
+  <div class="result">
+    <h3>{{ prediction_text }}</h3>
+
+    <p class="small">
+      💡 Estimated using ML (Random Forest)  
+    </p>
+  </div>
+  {% endif %}
+
+  <p class="small">Features: Area + Rooms (engineered)</p>
+</div>
+
+<script>
+function loading() {
+  document.getElementById("btn").innerText = "Predicting...";
+}
+</script>
+
+</body>
+</html>
